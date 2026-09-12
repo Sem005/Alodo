@@ -1,0 +1,6 @@
+{
+  "name": "ALODO MPME - Prototype Diagnostic",
+  "description": "Prototype fonctionnel du diagnostic de maturité pour MPME (Finance, Commercial, Digitalisation) développé pour ALODO TECH.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
