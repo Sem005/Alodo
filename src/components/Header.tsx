@@ -1,15 +1,13 @@
 import React from 'react';
-import { BookOpen, RotateCcw, Building2, Sparkles } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 
 interface HeaderProps {
   currentScreen: 'intro' | 'questions' | 'result';
-  onOpenReadme: () => void;
   onReset: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
   currentScreen,
-  onOpenReadme,
   onReset,
 }) => {
   return (
@@ -49,16 +47,6 @@ export const Header: React.FC<HeaderProps> = ({
               <span className="hidden sm:inline">Réinitialiser</span>
             </button>
           )}
-
-          <button
-            id="header-readme-button"
-            type="button"
-            onClick={onOpenReadme}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg transition-colors shadow-2xs"
-          >
-            <BookOpen className="w-3.5 h-3.5 text-emerald-600" />
-            <span>README & Choix Produit</span>
-          </button>
         </div>
       </div>
     </header>

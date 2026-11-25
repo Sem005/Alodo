@@ -5,17 +5,13 @@ import {
   RotateCcw,
   CheckCircle2,
   AlertTriangle,
-  ArrowRight,
   TrendingUp,
   Wallet,
   Smartphone,
-  Award,
   Calendar,
   Building,
   MapPin,
   Users,
-  ChevronRight,
-  ExternalLink,
   BookOpen,
 } from 'lucide-react';
 import { DiagnosticResult, DimensionId } from '../types';
@@ -350,58 +346,6 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
               </div>
             </div>
           ))}
-        </div>
-      </div>
-
-      {/* Cohort fit & ALODO TECH Programme Next Steps */}
-      <div className="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-3xl p-6 sm:p-8 shadow-md space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-semibold border border-emerald-400/30">
-              <Award className="w-3.5 h-3.5" />
-              <span>Cohorte ALODO 20 MPME</span>
-            </div>
-            <h2 className="text-xl sm:text-2xl font-bold tracking-tight">
-              Admissibilité au Programme d'Accompagnement
-            </h2>
-          </div>
-
-          <div className="bg-white/10 px-4 py-2 rounded-xl text-center backdrop-blur-xs border border-white/10">
-            <span className="text-xs text-slate-300 block">Statut calculé :</span>
-            <span className="text-sm font-extrabold text-emerald-400">
-              {result.cohortFit.status}
-            </span>
-          </div>
-        </div>
-
-        <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-          {result.cohortFit.message}
-        </p>
-
-        <div className="no-print pt-2 flex flex-col sm:flex-row items-center gap-3">
-          <button
-            id="apply-cohort-button"
-            type="button"
-            onClick={() =>
-              alert(
-                `Félicitations ! Le dossier de candidature pour « ${result.enterprise.name} » avec un score de ${result.globalScore}/100 a été pré-enregistré pour la sélection de la Cohorte ALODO MPME.`
-              )
-            }
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-sm transition-all shadow-md cursor-pointer"
-          >
-            <span>Confirmer ma candidature à la Cohorte (20 places)</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
-
-          <button
-            id="methodology-button"
-            type="button"
-            onClick={onOpenReadme}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-medium text-xs sm:text-sm border border-white/10 transition-colors cursor-pointer"
-          >
-            <BookOpen className="w-4 h-4 text-emerald-400" />
-            <span>Lire la note de méthode & Choix techniques</span>
-          </button>
         </div>
       </div>
     </div>
