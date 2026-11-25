@@ -201,6 +201,12 @@ export const QUESTIONS: Question[] = [
         description: 'Discipline stricte empêchant l’accumulation des dettes insolvables.',
         score: 20,
       },
+      {
+        id: 'opt_none',
+        label: 'Aucune de ces pratiques pour le moment (crédits gérés à la confiance ou au cas par cas)',
+        description: 'Ventes à crédit accordées sans formalisation ni plafonnement particulier.',
+        score: 0,
+      },
     ],
   },
   {
@@ -285,6 +291,12 @@ export const QUESTIONS: Question[] = [
         description: 'Solution professionnelle d\'encaissement instantané sur place ou en ligne.',
         score: 15,
       },
+      {
+        id: 'pay_none',
+        label: 'Aucune de ces solutions (encaissements uniquement en espèces ou sur numéro personnel)',
+        description: 'Pas encore de canal d’encaissement professionnel dédié.',
+        score: 0,
+      },
     ],
   },
   {
@@ -330,7 +342,7 @@ export const INITIAL_PROFILE = {
   sector: 'Commerce & Distribution',
   location: 'Cotonou, Bénin',
   yearsOfOperation: '2 - 5 ans',
-  employeeCount: '3 à 10 employés',
+  employeeCount: '2 à 5 employés',
 };
 
 export const SAMPLE_PROFILES = [
@@ -339,20 +351,20 @@ export const SAMPLE_PROFILES = [
     sector: 'Artisanat & Mode',
     location: 'Cotonou (Cadjehoun)',
     yearsOfOperation: '3 ans',
-    employeeCount: '4 employés',
+    employeeCount: '2 à 5 employés',
   },
   {
     name: 'Dahomey Fruits & Jus',
     sector: 'Agro-alimentaire & Transformation',
     location: 'Abomey-Calavi',
     yearsOfOperation: '2 ans',
-    employeeCount: '6 employés',
+    employeeCount: '6 à 15 employés',
   },
   {
     name: 'ProximTech Services',
     sector: 'Services Informatiques & B2B',
     location: 'Porto-Novo',
     yearsOfOperation: '1 an',
-    employeeCount: '2 employés',
+    employeeCount: '2 à 5 employés',
   },
 ];

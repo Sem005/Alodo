@@ -59,14 +59,19 @@ export const QuestionnaireScreen: React.FC<QuestionnaireScreenProps> = ({
 
   const isLastQuestion = currentIndex === totalQuestions - 1;
 
-  // Multiple choice toggle
+  // Multiple choice toggle (handles exclusive "*_none" options cleanly)
   const toggleMultiOption = (optId: string) => {
     const existing = Array.isArray(currentValue) ? [...currentValue] : [];
+    const isNoneOption = optId.endsWith('_none');
+
     if (existing.includes(optId)) {
       const next = existing.filter((id) => id !== optId);
       onAnswer(currentQuestion.id, next);
+    } else if (isNoneOption) {
+      onAnswer(currentQuestion.id, [optId]);
     } else {
-      onAnswer(currentQuestion.id, [...existing, optId]);
+      const filtered = existing.filter((id) => !id.endsWith('_none'));
+      onAnswer(currentQuestion.id, [...filtered, optId]);
     }
   };
 
@@ -270,52 +275,60 @@ export const QuestionnaireScreen: React.FC<QuestionnaireScreenProps> = ({
         </div>
 
         {/* Navigation buttons */}
-        <div className="pt-6 border-t border-slate-100 flex items-center justify-between gap-3">
-          <button
-            id="question-prev-button"
-            type="button"
-            onClick={onPrev}
-            disabled={currentIndex === 0}
-            className={`inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl border text-sm font-semibold transition-all ${
-              currentIndex === 0
-                ? 'opacity-40 cursor-not-allowed border-slate-200 text-slate-400'
-                : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
-            }`}
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Précédent</span>
-          </button>
+        <div className="pt-6 border-t border-slate-100 space-y-2">
+          <div className="flex items-center justify-between gap-3">
+            <button
+              id="question-prev-button"
+              type="button"
+              onClick={onPrev}
+              disabled={currentIndex === 0}
+              className={`inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl border text-sm font-semibold transition-all ${
+                currentIndex === 0
+                  ? 'opacity-40 cursor-not-allowed border-slate-200 text-slate-400'
+                  : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer'
+              }`}
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>Précédent</span>
+            </button>
 
-          {isLastQuestion ? (
-            <button
-              id="question-submit-button"
-              type="button"
-              onClick={onSubmit}
-              disabled={!hasAnswer}
-              className={`inline-flex items-center gap-2 px-6 sm:px-8 py-3 rounded-xl font-bold text-sm sm:text-base text-white shadow-md transition-all cursor-pointer ${
-                hasAnswer
-                  ? 'bg-emerald-600 hover:bg-emerald-700 shadow-emerald-600/30 transform hover:-translate-y-0.5'
-                  : 'bg-slate-300 cursor-not-allowed shadow-none'
-              }`}
-            >
-              <span>Calculer mon Bilan & Score</span>
-              <Sparkles className="w-4 h-4" />
-            </button>
-          ) : (
-            <button
-              id="question-next-button"
-              type="button"
-              onClick={onNext}
-              disabled={!hasAnswer}
-              className={`inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl font-bold text-sm sm:text-base text-white shadow-md transition-all cursor-pointer ${
-                hasAnswer
-                  ? 'bg-emerald-600 hover:bg-emerald-700 shadow-emerald-600/25 transform hover:-translate-y-0.5'
-                  : 'bg-slate-300 cursor-not-allowed shadow-none'
-              }`}
-            >
-              <span>Suivant</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
+            {isLastQuestion ? (
+              <button
+                id="question-submit-button"
+                type="button"
+                onClick={onSubmit}
+                disabled={!hasAnswer}
+                className={`inline-flex items-center gap-2 px-6 sm:px-8 py-3 rounded-xl font-bold text-sm sm:text-base text-white shadow-md transition-all ${
+                  hasAnswer
+                    ? 'bg-emerald-600 hover:bg-emerald-700 shadow-emerald-600/30 transform hover:-translate-y-0.5 cursor-pointer'
+                    : 'bg-slate-300 cursor-not-allowed shadow-none'
+                }`}
+              >
+                <span>Calculer mon Bilan & Score</span>
+                <Sparkles className="w-4 h-4" />
+              </button>
+            ) : (
+              <button
+                id="question-next-button"
+                type="button"
+                onClick={onNext}
+                disabled={!hasAnswer}
+                className={`inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl font-bold text-sm sm:text-base text-white shadow-md transition-all ${
+                  hasAnswer
+                    ? 'bg-emerald-600 hover:bg-emerald-700 shadow-emerald-600/25 transform hover:-translate-y-0.5 cursor-pointer'
+                    : 'bg-slate-300 cursor-not-allowed shadow-none'
+                }`}
+              >
+                <span>Suivant</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+
+          {!hasAnswer && (
+            <p className="text-right text-xs text-slate-400">
+              Sélectionnez une réponse ci-dessus pour continuer.
+            </p>
           )}
         </div>
       </div>

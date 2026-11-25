@@ -11,7 +11,7 @@ export const Header: React.FC<HeaderProps> = ({
   onReset,
 }) => {
   return (
-    <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 transition-all">
+    <header className="no-print sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 transition-all">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
         {/* Brand */}
         <div className="flex items-center gap-3">
@@ -40,7 +40,7 @@ export const Header: React.FC<HeaderProps> = ({
               id="header-reset-button"
               type="button"
               onClick={onReset}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
               title="Recommencer depuis l'introduction"
             >
               <RotateCcw className="w-3.5 h-3.5" />

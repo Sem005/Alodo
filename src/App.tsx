@@ -4,6 +4,7 @@ import { IntroductionScreen } from './components/IntroductionScreen';
 import { QuestionnaireScreen } from './components/QuestionnaireScreen';
 import { ResultScreen } from './components/ResultScreen';
 import { ReadmeModal } from './components/ReadmeModal';
+import { ConfirmResetModal } from './components/ConfirmResetModal';
 import { useDiagnosticWorkflow } from './hooks/useDiagnosticWorkflow';
 
 /**
@@ -21,6 +22,7 @@ export default function App() {
     responses,
     currentIndex,
     diagnosticResult,
+    isResetModalOpen,
     setProfile,
     startDiagnostic,
     recordAnswer,
@@ -28,6 +30,8 @@ export default function App() {
     prevQuestion,
     submitDiagnostic,
     resetDiagnostic,
+    cancelReset,
+    confirmReset,
   } = useDiagnosticWorkflow();
 
   const [isReadmeOpen, setIsReadmeOpen] = useState(false);
@@ -94,6 +98,13 @@ export default function App() {
       <ReadmeModal
         isOpen={isReadmeOpen}
         onClose={() => setIsReadmeOpen(false)}
+      />
+
+      {/* In-app Reset Confirmation Modal */}
+      <ConfirmResetModal
+        isOpen={isResetModalOpen}
+        onConfirm={confirmReset}
+        onCancel={cancelReset}
       />
     </div>
   );

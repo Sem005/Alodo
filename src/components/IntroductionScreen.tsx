@@ -26,7 +26,11 @@ export const IntroductionScreen: React.FC<IntroductionScreenProps> = ({
   onChangeProfile,
   onStart,
 }) => {
+  const [nameError, setNameError] = React.useState(false);
+  const nameInputRef = React.useRef<HTMLInputElement>(null);
+
   const handleSelectSample = (sample: typeof SAMPLE_PROFILES[0]) => {
+    setNameError(false);
     onChangeProfile({
       ...profile,
       name: sample.name,
@@ -35,6 +39,16 @@ export const IntroductionScreen: React.FC<IntroductionScreenProps> = ({
       employeeCount: sample.employeeCount,
       yearsOfOperation: sample.yearsOfOperation,
     });
+  };
+
+  const handleStartClick = () => {
+    if (!profile.name.trim()) {
+      setNameError(true);
+      nameInputRef.current?.focus();
+      return;
+    }
+    setNameError(false);
+    onStart();
   };
 
   return (
@@ -132,7 +146,7 @@ export const IntroductionScreen: React.FC<IntroductionScreenProps> = ({
                 key={idx}
                 type="button"
                 onClick={() => handleSelectSample(sample)}
-                className="text-xs px-2.5 py-1 rounded-md bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-700 border border-slate-200 transition-colors"
+                className="text-xs px-2.5 py-1 rounded-md bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-700 border border-slate-200 transition-colors cursor-pointer"
                 title={`Charger le profil : ${sample.name}`}
               >
                 {sample.name.split(' ')[0]}
@@ -148,13 +162,26 @@ export const IntroductionScreen: React.FC<IntroductionScreenProps> = ({
               Nom de l’entreprise / marque
             </label>
             <input
+              ref={nameInputRef}
               id="ent-name"
               type="text"
               value={profile.name}
-              onChange={(e) => onChangeProfile({ ...profile, name: e.target.value })}
+              onChange={(e) => {
+                if (nameError && e.target.value.trim()) setNameError(false);
+                onChangeProfile({ ...profile, name: e.target.value });
+              }}
               placeholder="Ex: Bénin Agro Distribution"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none text-sm transition-all"
+              className={`w-full px-3.5 py-2.5 rounded-xl border outline-none text-sm transition-all ${
+                nameError
+                  ? 'border-rose-500 focus:border-rose-500 focus:ring-2 focus:ring-rose-200'
+                  : 'border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200'
+              }`}
             />
+            {nameError && (
+              <p className="text-xs text-rose-600 font-medium">
+                Veuillez renseigner le nom de votre entreprise pour continuer.
+              </p>
+            )}
           </div>
 
           <div className="space-y-1.5">
@@ -221,7 +248,7 @@ export const IntroductionScreen: React.FC<IntroductionScreenProps> = ({
           <button
             id="start-diagnostic-button"
             type="button"
-            onClick={onStart}
+            onClick={handleStartClick}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base shadow-md shadow-emerald-600/25 transition-all transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
           >
             <span>Commencer le diagnostic</span>
