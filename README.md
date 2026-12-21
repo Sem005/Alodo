@@ -146,4 +146,3 @@ Leur poser exactement les mêmes questions génère du désengagement ou des ré
    - Il met immédiatement en évidence les 2 modules prioritaires à délivrer à la MPME lors de la première semaine de cohorte (ex: "Semaine 1 : Paramétrage du compte Marchand MoMo et tableur de caisse").
 
 ---
-*Projet réalisé pour le test de sélection Développeur — ALODO TECH 2026.*
